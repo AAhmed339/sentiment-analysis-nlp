@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentiment-nlp"
+version = "2.0.0"
+description = "Sentiment analysis with a from-scratch NLP pipeline: tokenizer, vocabulary, LSTM and a TF-IDF baseline."
+authors = [{ name = "Ahmed Aljabri" }]
+requires-python = ">=3.10"
+dependencies = ["torch>=2.2", "numpy>=1.26", "pandas>=2.1", "pyarrow>=14", "scikit-learn>=1.4"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5", "matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["Ahmed_6.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B905"]
