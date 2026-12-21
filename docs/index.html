@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentiment Reading Tape · LSTM from scratch</title>
+<meta name="description" content="Watch an LSTM read a movie review word by word and change its mind. Runs entirely in your browser.">
+<meta name="author" content="Ahmed Aljabri">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap masthead-row">
+    <div>
+      <p class="kicker" data-i18n="kicker">NLP · LSTM · PyTorch</p>
+      <h1 data-i18n="title">Sentiment Reading Tape</h1>
+      <p class="lede" data-i18n="lede">An LSTM trained from scratch on 8,530 movie-review sentences reads your text one word at a time. Watch where it changes its mind.</p>
+    </div>
+    <button id="lang" class="lang" type="button" aria-label="Switch language">العربية</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="composer" aria-labelledby="input-label">
+    <label id="input-label" for="text" class="label" data-i18n="inputLabel">Review sentence (English)</label>
+    <textarea id="text" rows="3" spellcheck="false" dir="ltr">The plot is thin and the first hour drags, but the performances are wonderful.</textarea>
+    <div class="examples" id="examples" role="list" dir="ltr"></div>
+    <p id="status" class="status" role="status" aria-live="polite" data-i18n="loading">Loading the model…</p>
+  </section>
+
+  <section class="verdict" id="verdict" hidden>
+    <div class="verdict-label">
+      <span class="label" data-i18n="verdict">Final verdict</span>
+      <strong id="verdict-text">—</strong>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <span class="meter-neg" data-i18n="neg">negative</span>
+      <div class="meter-track"><div class="meter-mid"></div><div id="meter-pin" class="meter-pin"></div></div>
+      <span class="meter-pos" data-i18n="pos">positive</span>
+    </div>
+    <p class="prob"><span data-i18n="probLabel">P(positive)</span> <b id="prob">—</b></p>
+  </section>
+
+  <section class="tape-section" id="tape-section" hidden>
+    <h2 data-i18n="tapeTitle">The reading tape</h2>
+    <p class="hint" data-i18n="tapeHint">Each word is underlined with the model's opinion after reading it. The small number is how much that word moved the verdict. Dashed words were never seen in training.</p>
+    <ol id="tape" class="tape" dir="ltr"></ol>
+    <figure class="trajectory">
+      <svg id="chart" dir="ltr" viewBox="0 0 720 220" role="img" aria-labelledby="chart-title"><title id="chart-title">Probability of positive sentiment after each word</title></svg>
+      <figcaption data-i18n="chartCaption">P(positive) after each word. Above the dashed line the model leans positive.</figcaption>
+    </figure>
+  </section>
+
+  <section class="card" id="card" hidden>
+    <h2 data-i18n="cardTitle">Model card</h2>
+    <dl class="stats" id="stats"></dl>
+    <p class="hint" data-i18n="cardNote">Measured on the held-out Rotten Tomatoes test split. A TF-IDF + logistic-regression baseline beats this small LSTM on accuracy; the LSTM is here because it can show its reasoning word by word.</p>
+    <ul class="limits">
+      <li data-i18n="limit1">English only, trained on short film-review sentences.</li>
+      <li data-i18n="limit2">Sarcasm and long contrastive sentences remain hard.</li>
+      <li data-i18n="limit3">Everything runs in your browser; no text leaves this page.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p><span data-i18n="by">Built by</span> <a href="https://github.com/AAhmed339">Ahmed Aljabri</a> · <span data-i18n="role">Data Analytics | Business Intelligence | Artificial Intelligence</span></p>
+  <p><a href="https://github.com/AAhmed339/sentiment-analysis-nlp" data-i18n="source">Source code</a> · <a href="https://aahmed339.github.io" data-i18n="portfolio">Portfolio</a></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
